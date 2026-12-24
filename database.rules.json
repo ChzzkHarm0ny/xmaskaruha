@@ -1,0 +1,68 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && query.orderByChild === 'owner' && query.equalTo === auth.uid",
+      ".indexOn": [
+        "owner"
+      ],
+      "$room": {
+        ".write": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && ((!data.exists() && newData.child('owner').val() === auth.uid) || (data.child('owner').val() === auth.uid && (!newData.exists() || newData.child('owner').val() === auth.uid)))",
+        "owner": {
+          ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId)",
+          ".validate": "newData.isString()"
+        },
+        "public": {
+          ".read": "!root.child('rooms').child($room).child('owner').exists() || (root.child('rooms').child($room).child('owner').isString() && root.child('rooms').child($room).child('owner').val().matches(/^chzzk_[a-fA-F0-9]{32}$/)) || (auth != null && root.child('rooms').child($room).child('owner').val() === auth.uid)"
+        },
+        "requests": {
+          ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && root.child('rooms').child($room).child('owner').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && auth.uid === $uid",
+            ".write": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && auth.uid === $uid && root.child('rooms').child($room).child('owner').exists() && !root.child('rooms').child($room).child('public/players').child($uid).exists() && (!data.exists() || data.child('status').val() === 'pending' || data.child('status').val() === 'denied') && newData.exists() && newData.child('status').val() === 'pending' && newData.child('name').val() === auth.token.chzzkName && root.child('rooms').child($room).child('owner').isString() && root.child('rooms').child($room).child('owner').val().matches(/^chzzk_[a-fA-F0-9]{32}$/)",
+            ".validate": "newData.hasChildren(['name','status'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 256"
+            },
+            "status": {
+              ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'denied'"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "answers": {
+          ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && root.child('rooms').child($room).child('owner').val() === auth.uid",
+          "$round": {
+            "$uid": {
+              ".read": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && auth.uid === $uid && root.child('rooms').child($room).child('public/players').child($uid).exists()",
+              ".write": "auth != null && auth.token.chzzk === true && auth.token.chzzkId != null && auth.uid === ('chzzk_' + auth.token.chzzkId) && auth.uid === $uid && newData.exists() && root.child('rooms').child($room).child('public/players').child($uid).child('active').val() === true && root.child('rooms').child($room).child('public/state/round').val() === $round && root.child('rooms').child($room).child('public/state/phase').val() === 'writing' && (root.child('rooms').child($room).child('public/state/deadline').val() === 0 || now <= root.child('rooms').child($room).child('public/state/deadline').val())",
+              ".validate": "newData.hasChildren(['drawing','submitted'])",
+              "drawing": {
+                ".validate": "newData.isString() && newData.val().length <= 180000"
+              },
+              "submitted": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "christmasRaffle": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('christmasRaffleAdmins').child(auth.uid).val() === true",
+      ".write": "auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('christmasRaffleAdmins').child(auth.uid).val() === true"
+    },
+    "christmasRaffleAdmins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    }
+  }
+}
