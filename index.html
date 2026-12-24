@@ -39,4 +39,30 @@ header,main{width:calc(100% - 32px);max-width:1500px;margin:auto}header{position
 .gift.drawing-gift span{color:#8b4b16;font-weight:850}
 @media(prefers-reduced-motion:reduce){.just-revealed{animation:none}}
 @media(max-width:480px){.participant-name b{font-size:16px}.participant-name{padding:4px}.reel-row{font-size:18px}}
-</style><body><div class="snow"></div><header><button id="quickLogout" class="alt" hidden title="로그아웃" aria-label="로그아웃">↪</button><img class="banner" src="images/banner.webp" alt="카루하 × 엄크술사 크리스마스 생컨 이벤트 · 12월 24일 20:00"></header><main><section id="authPanel"><div class="line"><button id="login">Google 로그인</button><button id="logout" hidden>로그아웃</button><span id="account"></span></div><p id="status">연결 중…</p></section><div id="app" hidden><p id="notice" role="status" hidden></p><div class="dashboard"><div class="left"><section id="teams"><h2>팀 등록</h2><form id="add" class="line"><input id="a" required maxlength="60" placeholder="참가자 1"><input id="b" required maxlength="60" placeholder="참가자 2"><button>팀 등록</button></form><p id="stats"></p></section><section id="teamList"><h2>대기순번 및 경기 결과</h2><div id="list"></div></section></div><section id="draw"><h2>🎁 특별 선물 추첨</h2><div class="hero"><h2 id="headline">비밀 선물 7종</h2><img id="prizeImage" hidden alt="상품 이미지"><p id="winner" aria-live="polite"></p><p id="tickets"></p><button id="start">추첨 시작 · 선물 공개</button><button id="next" hidden>다음 선물 추첨</button></div><h3>🎁 선물 목록 (8종)</h3><div id="gifts"></div><div class="coffeeSummary"><h3 id="coffeeTitle">참가상</h3><p id="coffee">추첨 종료 후 확정</p></div><div class="line"><button id="undo" class="alt">직전 추첨 취소</button><button id="csv" class="alt">결과 CSV 저장</button><button id="reset">전체 초기화</button></div></section></div></div></main><script src="firebase-config.js"></script><script type="module" src="app.js?v=10"></script></body></html>
+
+.gift-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:7px 0 6px}
+.gift-heading h3{margin:0}
+#prizePicker{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:750;color:#81252e;min-width:0}
+#prizeChoice{max-width:100%;font-size:14px;padding:5px 8px;background:#fffaf0}
+.gift.selected-gift{outline:2px solid #b88738;outline-offset:-2px;background:#ffedc6}
+.gift.selected-gift span{color:#89551b;font-weight:800}
+@media(max-width:480px){#prizePicker{width:100%}#prizeChoice{flex:1;min-width:0}}
+
+#orderOpen{font-size:13px;padding:5px 9px;margin-left:auto}
+#orderDialog{width:min(480px,calc(100% - 24px));max-height:calc(100% - 30px);overflow:auto;border:2px solid var(--gold);background:var(--paper);color:var(--ink);padding:18px;border-radius:14px;box-shadow:0 12px 50px #0006}
+#orderDialog::backdrop{background:#06291ed9}
+.order-top,.order-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order-top h2{margin:0;font-size:22px;color:#81252e}
+#orderDialog p{font-size:14px;margin:9px 0;color:var(--muted)}
+#orderList{display:grid;gap:5px;padding:0;list-style:none;margin:12px 0}
+.order-row{display:grid;grid-template-columns:16px 25px minmax(0,1fr) 36px 36px;gap:5px;align-items:center;padding:7px;background:#fffaf0;border:1px solid #dcc19a;border-radius:8px;cursor:grab}
+.order-handle,.order-number{color:#a06c42;font-weight:800;text-align:center}
+.order-name{overflow-wrap:anywhere;font-size:15px}
+.order-row button{padding:4px 6px;font-size:16px}
+.order-row.dragging{opacity:.5}
+.order-row.drag-target{border:2px solid #b88738;background:#ffedc6;padding:6px}
+.order-coffee{padding:9px;background:#e3ead8;border:1px solid #aebc9b;border-radius:8px;color:#294b37;font-size:14px;font-weight:700;text-align:center}
+#orderError{color:#a12734!important;font-weight:700}
+#orderError:empty{display:none}
+.order-actions{margin-top:14px}
+</style><body><div class="snow"></div><header><button id="quickLogout" class="alt" hidden title="로그아웃" aria-label="로그아웃">↪</button><img class="banner" src="images/banner.webp" alt="카루하 × 엄크술사 크리스마스 생컨 이벤트 · 12월 24일 20:00"></header><main><section id="authPanel"><div class="line"><button id="login">Google 로그인</button><button id="logout" hidden>로그아웃</button><span id="account"></span></div><p id="status">연결 중…</p></section><div id="app" hidden><p id="notice" role="status" hidden></p><div class="dashboard"><div class="left"><section id="teams"><h2>팀 등록</h2><form id="add" class="line"><input id="a" required maxlength="60" placeholder="참가자 1"><input id="b" required maxlength="60" placeholder="참가자 2"><button>팀 등록</button></form><p id="stats"></p></section><section id="teamList"><h2>대기순번 및 경기 결과</h2><div id="list"></div></section></div><section id="draw"><h2>🎁 특별 선물 추첨</h2><div class="hero"><h2 id="headline">비밀 선물 7종</h2><img id="prizeImage" hidden alt="상품 이미지"><p id="winner" aria-live="polite"></p><p id="tickets"></p><button id="start">추첨 시작 · 선물 공개</button><button id="next" hidden>다음 선물 추첨</button></div><div class="gift-heading"><h3>🎁 선물 목록 (8종)</h3><button id="orderOpen" type="button" class="alt">추첨 순서 설정</button><label id="prizePicker" hidden>다음 추첨 선물 <select id="prizeChoice" aria-label="다음 추첨 선물"></select></label></div><div id="gifts"></div><div class="coffeeSummary"><h3 id="coffeeTitle">참가상</h3><p id="coffee">추첨 종료 후 확정</p></div><div class="line"><button id="undo" class="alt">직전 추첨 취소</button><button id="csv" class="alt">결과 CSV 저장</button><button id="reset">전체 초기화</button></div></section></div></div></main><dialog id="orderDialog" aria-labelledby="orderTitle"><div class="order-top"><h2 id="orderTitle">기본 추첨 순서</h2><button id="orderClose" type="button" class="alt" aria-label="닫기">✕</button></div><p>선물 이름을 끌어 놓거나 화살표로 순서를 바꾸세요.</p><ol id="orderList"></ol><div class="order-coffee">마지막 참가상 · 메가커피 초코라떼 (고정)</div><p id="orderError" role="status"></p><div class="order-actions"><button id="orderDefault" type="button" class="alt">기본값 복원</button><button id="orderSave" type="button">순서 저장</button></div></dialog><script src="firebase-config.js"></script><script type="module" src="app.js?v=13"></script></body></html>
